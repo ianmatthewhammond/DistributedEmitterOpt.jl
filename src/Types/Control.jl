@@ -50,6 +50,12 @@ The filter depends on where the design lives, not on `use_dct` alone:
 - `η_dilation` — Dilation threshold (typically 0.25)
 - `b1` — Constraint tolerance
 - `c0` — Indicator function steepness
+
+## Molecular quenching
+`Control` stores `use_damage`, `γ_damage`, and `E_threshold`, but the SERS objective
+ignores these values. Set `use_damage_model=true`, `γ_damage`, and `E_threshold` on
+[`SERSObjective`](@ref) instead. The default threshold of `Inf` gives no attenuation
+even when the model is enabled.
 """
 Base.@kwdef mutable struct Control
     # ═══ Filtering ═══

@@ -59,6 +59,16 @@ Control(; use_filter=true, R_filter=(20.0,20.0,20.0), use_dct=true,
 ```
 Hyperparameters for filtering, projection, SSP, and linewidth constraints.
 
+`Control` accepts `use_damage`, `γ_damage`, and `E_threshold`, but the SERS objective
+ignores these values. Configure molecular quenching on the objective instead, for example:
+
+```julia
+objective = SERSObjective(use_damage_model=true, γ_damage=1.0, E_threshold=2.0)
+```
+
+Pass this `objective` to `OptimizationProblem`. Leaving `E_threshold=Inf` on the
+objective gives no attenuation even when `use_damage_model=true`.
+
 ```julia
 SolverCache(solver)
 SolverCachePool(solver)
